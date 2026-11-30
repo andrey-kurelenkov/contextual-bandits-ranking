@@ -15,7 +15,7 @@ class LoggedBanditDataset:
 
     def __post_init__(self) -> None:
         n = len(self.actions)
-        if self.contexts.ndim != 3 or self.contexts.shape != n:
+        if self.contexts.ndim != 3 or len(self.contexts) != n:
             raise ValueError(f"Expected contexts shape ({n}, K, d), got {self.contexts.shape}")
         if self.rewards.shape != (n,) or self.propensities.shape != (n,):
             raise ValueError("Rewards and propensities must have shape (N,)")
